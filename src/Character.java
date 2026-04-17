@@ -1,4 +1,9 @@
+import java.util.ArrayList;
+import java.util.Random;
+
 public class Character {
+
+    Random rand = new Random();
 
     /* 🎓 ZÁKLAD 1: vytvoř atributy
      name (String)
@@ -6,11 +11,17 @@ public class Character {
      attack (int)
      inventory (ArrayList<String>) */
 
+    private String name;
+    private int hp;
+    private int attack;
+    private ArrayList<String> inventory;
+
 
     // 🎓 ZÁKLAD 2: konstruktor
     // nastav jméno a vytvoř prázdný inventář
     public Character(String name) {
-
+        this.name = name;
+        inventory = new ArrayList<>();
     }
 
     /*
@@ -20,24 +31,77 @@ public class Character {
      * hint: zkus použít Random
      */
     public void generateStats() {
-
+        hp = rand.nextInt(50,100);
+        attack = rand.nextInt(5,20);
     }
 
     // 🎓 ZÁKLAD 2: přidání itemu do inventory
     public void addItem(String item) {
-
+            inventory.add(item);
     }
 
     // ⭐ BONUS 2: odebrání itemu
     public void removeItem(int index) {
+        Boolean exist = false;
         // hint: pozor na to, aby to nespadlo pokud nebude existovat
+        for (int i = 0; i < inventory.size(); i++) {
+            if (inventory.get(i).equals(index)) {
+                inventory.remove(index);
+                exist = true;
+            }
+        }
+        if (exist == false) {
+            System.out.println("Item not found");
+        } else {
+            System.out.println("Item removed");
+        }
 
     }
 
     // 🎓 ZÁKLAD 2: výpis postavy - jmeno, hp, attack (bez itemů))
-    public void printInfo() {
-
+    public String printInfo() {
+        return "Name: " + name+", hp: "+hp+", attack: "+attack;
         // ⭐ BONUS 1:
         // vypiš o inventář a to očíslovaně (1. item)
+    }
+
+    public Random getRand() {
+        return rand;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHp() {
+        return hp;
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public ArrayList<String> getInventory() {
+        return inventory;
+    }
+
+    public void setRand(Random rand) {
+        this.rand = rand;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setHp(int hp) {
+        this.hp = hp;
+    }
+
+    public void setAttack(int attack) {
+        this.attack = attack;
+    }
+
+    public void setInventory(ArrayList<String> inventory) {
+        this.inventory = inventory;
     }
 }
